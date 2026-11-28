@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget · November 2026</title>
+<meta name="description" content="A working household budget site: income vs spending, budgets, transactions, savings goals, bills and a what-if calculator.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Hearth <span>&amp;</span> Ledger</h1>
+    <p><span class="brand-house">The Alvarez Household</span> · <span class="brand-month">November 2026</span></p>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#budgets">Budgets</a>
+    <a href="#goals">Savings goals</a>
+    <a href="#bills">Bills</a>
+    <a href="#whatif">What-if</a>
+  </nav>
+</header>
+
+<main>
+  <section id="section-dashboard">
+    <h2>November at a glance</h2>
+    <p class="lede">Income, spending and savings for the month so far — every figure is live from the transactions below.</p>
+    <div class="cards">
+      <div class="stat"><h3>Income</h3><div class="big" id="stat-income">—</div><p>Maya $4,200 + Daniel $2,650</p></div>
+      <div class="stat"><h3>Spent</h3><div class="big" id="stat-spent">—</div><p>Everything except savings</p></div>
+      <div class="stat"><h3>Saved</h3><div class="big" id="stat-saved">—</div><p>Transferred to savings</p></div>
+      <div class="stat"><h3>Left over</h3><div class="big" id="stat-left">—</div><p id="stat-left-note">left to give a job this month</p></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Where the money went</h3>
+        <canvas class="chart" id="donut" width="440" height="240" aria-label="Spending by category chart"></canvas>
+        <ul class="legend" id="donut-legend"></ul>
+      </div>
+      <div class="panel">
+        <h3>Spending by week</h3>
+        <canvas class="chart" id="weekbars" width="440" height="240" aria-label="Weekly spending chart"></canvas>
+        <p class="count">Week 4 covers Nov 22–30. Spending usually bunches at the start of the month — mortgage day.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Budget watch</h3>
+      <ul class="alerts" id="alerts"></ul>
+      <p class="count" id="bills-teaser"></p>
+    </div>
+  </section>
+
+  <section id="section-transactions" hidden>
+    <h2>Transactions</h2>
+    <p class="lede">Add, edit or delete anything. Changes save on this device and update every other screen.</p>
+    <form class="add" id="tx-form">
+      <div class="field"><label for="tx-date">Date</label><input type="date" id="tx-date" value="2026-11-27" required></div>
+      <div class="field"><label for="tx-desc">What was it?</label><input type="text" id="tx-desc" placeholder="e.g. GreenMart weekly shop" required></div>
+      <div class="field"><label for="tx-cat">Category</label><select id="tx-cat"></select></div>
+      <div class="field"><label for="tx-amount">Amount ($)</label><input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required></div>
+      <button type="submit" class="primary" id="tx-submit">Add transaction</button>
+      <button type="button" id="tx-cancel-edit" hidden>Cancel</button>
+    </form>
+    <div class="toolbar">
+      <select id="tx-filter-cat" aria-label="Filter by category"></select>
+      <input type="search" id="tx-search" placeholder="Search transactions…" aria-label="Search transactions">
+    </div>
+    <ul class="tx-list" id="tx-list"></ul>
+    <p class="count" id="tx-count"></p>
+  </section>
+
+  <section id="section-budgets" hidden>
+    <h2>Budgets</h2>
+    <p class="lede" id="budget-total"></p>
+    <div id="budget-rows"></div>
+  </section>
+
+  <section id="section-goals" hidden>
+    <h2>Savings goals</h2>
+    <p class="lede">Three things the family is saving for. Add money whenever there is some to spare.</p>
+    <div id="goal-list"></div>
+  </section>
+
+  <section id="section-bills" hidden>
+    <h2>Bills</h2>
+    <p class="lede" id="bill-summary"></p>
+    <ul class="bill-list" id="bill-list"></ul>
+  </section>
+
+  <section id="section-whatif" hidden>
+    <h2>What-if calculator</h2>
+    <p class="lede">Small cuts add up. Pick a category, trim it a little, and see what a year of that change is worth — and how much sooner a savings goal arrives.</p>
+    <div class="calc">
+      <div><label for="wi-cat">Category to trim</label><select id="wi-cat"></select></div>
+      <div><label for="wi-goal">Put the saving toward</label><select id="wi-goal"></select></div>
+      <div><label for="wi-cut">Cut by <span id="wi-cut-label">10%</span></label><input type="range" id="wi-cut" min="0" max="50" step="5" value="10"></div>
+      <div><p class="count">Based on what this household actually spent in the category this month.</p></div>
+    </div>
+    <div class="result" id="wi-result"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="household-line"></p>
+  <p>Demo data is stored only in this browser. <button type="button" id="reset-demo">Reset demo data</button></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
